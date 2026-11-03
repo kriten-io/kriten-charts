@@ -33,8 +33,6 @@ spec:
         env:
           - name: "ENV"
             value: "production"
-          - name: "ROOT_SECRET"
-            value: {{ include "kriten.fullname" . }}-root
         envFrom:
           - secretRef:
               name: {{ include "kriten.fullname" . }}-env

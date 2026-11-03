@@ -2,6 +2,9 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
+# Root user password, default "root", should be changed post install
+rootPassword: "root"
+
 replicaCount: 1
 
 image:
@@ -12,7 +15,9 @@ image:
 
 # imagePullSecrets: ["name": "dockerhub"]
 name: "kriten"
-jobsTTL: 86400
+jobsTTL: 3600
+jobsWorkerCount: 1
+jobsPollInterval: 5
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -42,12 +47,6 @@ service:
   type: ClusterIP
   port: 80
 
-elasticSearch:
-  enabled: false
-  cloudID: ""
-  apiKey: ""
-  index: ""
-
 jwt:
   key: "vcwYCYkum_2Fsukk_i" # create own JWT key instead of default
   expiry_seconds: "3600" # value in seconds, 3600 seconds = 1 hour
@@ -74,7 +73,7 @@ ingress:
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
   hosts:
-    - host: example.com
+    - host: kriten.example.com
       paths:
         - path: /
           pathType: Prefix
@@ -85,12 +84,23 @@ ingress:
 
 ldap:
   enabled: false
+  bindUser: ""
+  bindPass: ""
+  fqdn: ""
+  port: ""
+  baseDN: ""
+
+mcp:
+  enabled: false
+  stdoutLimit: 65536
+  maxWaitSeconds: 30
+  pollIntervalMs: 2000
 
 frontend:
   enabled: true
   replicaCount: 1
   # This is how the frontend will be able to communicate with kriten
-  backendAddress: example.com
+  backendAddress: kriten.example.com
   image:
     repository: kubecodeio/kriten-ui
     tag: "latest"
@@ -105,7 +115,7 @@ frontend:
     className: "nginx"
     annotation: {}
     hosts:
-      - host: frontend.example.com
+      - host: kriten-ui.example.com
         paths:
           - path: /
             pathType: Prefix
