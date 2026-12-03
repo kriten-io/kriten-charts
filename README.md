@@ -54,87 +54,62 @@ Helm install with values.yaml modified for target configuration:
 
 |Parameter|Description|Default|
 |---------|-----------|-------|
-|`rootPassword`|Root user password, should be changed after install|`"root"`
+|`rootPassword`|Root user password, should be changed after install|`"root"`|
 |`replicaCount`|Number of desired Kriten pods|`1`|
 |`jobsTTL`|Kubernetes auto-deletion of completed/failed Jobs|`3600`|
 |`jobsWorkerCount`|Number Kriten workers, monitoring k8s jobs|`1`|
-|`jobsPollInterval`|Jobs polling interval for workers in seconds|`5`|
-|`image.repository`|Kriten Docker image repository|`"kubecodeio/kriten"`
-|`image.tag`|Kriten Docker image tag|`"latest"`
-|`image.pullPolicy`|Pull policy for Kriten Docker image|`"Always"`
+|`jobsPollInterval`|Jobs worker polling interval in seconds|`5`|
+|`jobsClaimLease`| Jobs worker claim on job records in seconds|`30`|
+|`image.repository`|Kriten Docker image repository|`"kubecodeio/kriten"`|
+|`image.tag`|Kriten Docker image tag|`"latest"`|
+|`image.pullPolicy`|Pull policy for Kriten Docker image|`"Always"`|
 |`imagePullSecrets`|Kubernetes secrets to pull container images from private repository|`["name": "dockerhub]`|
-|`name`|Kriten deployment name|`"kriten"`
-|`serviceAccount.create`| Specifies whether a service account should be created for Kriten|`true`
-|`serviceAccount.annotations`| Annotations to add to the service account|`{}`
-|`serviceAccount.name`|The name of the service account to use, if not set and create true, a name is generated using the fullname template|`""`
-|`service.type`|Kriten k8s service type|`ClusterIP`
-|`service.port`|Kriten k8s service port|`80`
-|`ldap.enabled`|LDAP/AD authenticator enabled|`false`
-|`ldap.binUser`|LDAP/AD bind account name|`""`
-|`ldap.bindPass`|LDAP/AD bind account password|`""`
-|`ldap.fqdn`|LDAP/AD service IP or FQDN|`""`
-|`ldap.port`|LDAP/AD access TCP port (389 or 639 for TLS)|`389`
-|`ldap.baseDN`|LDAP/AD base DN|`""`
-|`mcp.enabled`|MCP Enabled|`false`
-|`mcp.stdoutLimit`|MCP Stdout Limit|`65536`
-|`mcp.maxWaitSeconds`|MCP Max Wait Seconds to wait for response|`30`
-|`mcp.pollIntervalMs`|MCP Poll Interval in Milliseconds|`2000`
-|`jwt.key`|Private key or secret to sign issued JWT|`"vcwYCYkum_2Fsukk_i"`
-|`jwt.expiry_seconds`|JWT expiry in seconds|`3600`
-|`postgresql.install`|PostgreSQL installed as part of Kriten installation if set to *true*, or use external if *false* |`true`
-|`postgresql.host`|PostgreSQL Host for internal or external depending on *postgresql.install* parameter|`"kriten-postgresql"`
-|`postgresql.port`|PostgreSQL TCP port|`5432`
-|`postgresql.image.registry`|PostgreSQL Docker image registry|`docker.io`
-|`postgresql.image.repository`|PostgreSQL Docker image repository|`bitnami/postgresql`
-|`postgresql.image.tag`|PostgreSQL image tag|`"16"`
-|`postgresql.auth.username`|PostgreSQL username|`kriten`
-|`postgresql.auth.password`|PostgreSQL password|`kriten`
-|`postgresql.auth.database`|PostgreSQL database name|`kriten`
-|`postgresql.persistence.enabled`|PostgreSQL database persistnce storage enabled|`true`
-|`ingress.enabled`|Ingress configuration enabled|`false`
-|`ingress.className`|Ingress class name|`"nginx"`
-|`ingress.hosts[0].host`|Ingress hosts|`"kriten.example.com"`
-|`ingress.hosts[0].paths[0].path`|Ingress path|`"/"`
-|`ingress.hosts[0].paths[0].pathType`|Ingress pathType|`"Prefix"`
-|`frontend.enabled`|Kriten Frontend (UI) enabled|`true`
-|`frontend.backendAddress`|Kriten backend address|`"kriten.example.com"`
-|`frontend.image.repository`|Kriten Frontend repo|`"kubecodeio/kriten-ui"`
-|`frontend.image.tag`|Kriten Frontend image tag|`"latest"`
-|`frontend.image.pullPolicy`|Pull policy for Kriten Frontend Docker image|`"Always"`
-|`frontend.ingress.enabled`|Ingress configuration enabled|`false`
-|`frontend.ingress.className`|Ingress class name|`"nginx"`
-|`frontend.ingress.hosts[0].host`|Ingress hosts|`"kriten-ui.example.com"`
-|`frontend.ingress.hosts[0].paths[0].path`|Ingress path|`"/"`
-|`frontend.ingress.hosts[0].paths[0].pathType`|Ingress pathType|`"Prefix"`
-
-### Update the Helm repo
-
-Clone this repo
-
-```
-git clone git@github.com:kriten-io/kriten-charts.git
-cd kriten-charts
-```
-
-Create the kriten-0.1.0.tgz file
-
-```helm package .```
-
-Create the index.yaml file
-
-```helm repo index --url https://kriten-io.github.io/kriten-charts/ .```
-
-Move index.yaml and kriten-0.1.0.tgz to the gh-pages branch
-```
-mv index.yaml ../
-mv kriten-0.1.0.tgz ../
-git checkout gh-pages
-mv ../index.yaml .
-mv ../kriten-0.1.0.tgz .
-```
-
-Commit and push
-```
-git commit -a -m "Updated Helm repo."
-git push origin gh-pages
-```
+|`name`|Kriten deployment name|`"kriten"`|
+|`serviceAccount.create`| Specifies whether a service account should be created for Kriten|`true`|
+|`serviceAccount.annotations`| Annotations to add to the service account|`{}`|
+|`serviceAccount.name`|The name of the service account to use, if not set and create true, a name is generated using the fullname template|`""`|
+|`service.type`|Kriten k8s service type|`ClusterIP`|
+|`service.port`|Kriten k8s service port|`80`|
+|`ldap.enabled`|LDAP/AD authenticator enabled|`false`|
+|`ldap.binUser`|LDAP/AD bind account name|`""`|
+|`ldap.bindPass`|LDAP/AD bind account password|`""`|
+|`ldap.fqdn`|LDAP/AD service IP or FQDN|`""`|
+|`ldap.port`|LDAP/AD access TCP port (389 or 639 for TLS)|`389`|
+|`ldap.baseDN`|LDAP/AD base DN|`""`|
+|`mcp.enabled`|MCP enabled|`false`|
+|`mcp.stdoutLimit`|MCP Stdout Limit|`65536`|
+|`mcp.maxWaitSeconds`|MCP Max Wait Seconds to wait for response|`30`|
+|`mcp.pollIntervalMs`|MCP Poll Interval in Milliseconds|`2000`|
+|`mcp.maxWaitSeconds`|MCP Max Wait Seconds to wait for response|`30`|
+|`grpc.enabled`|gRPC enabled|`false`|
+|`grpc.port`|gRPC listening port|`9090`|
+|`grpc.reflection`|gRPC reflection for services auto-discovery, enabled |`false`|
+|`grpc.watchInterval`|gRPC job result polling interval for WatchJob|`5`|
+|`grpc.watchMaxDuration`|gRPC WatchJob max waiting duration in seconds|`3600`|
+|`jwt.key`|Private key or secret to sign issued JWT|`"vcwYCYkum_2Fsukk_i"`|
+|`jwt.expiry_seconds`|JWT expiry in seconds|`3600`|
+|`postgresql.install`|PostgreSQL installed as part of Kriten installation if set to *true*, or use external if *false* |`true`|
+|`postgresql.host`|PostgreSQL Host for internal or external depending on *postgresql.install* parameter|`"kriten-postgresql"`|
+|`postgresql.port`|PostgreSQL TCP port|`5432`|
+|`postgresql.image.registry`|PostgreSQL Docker image registry|`docker.io`|
+|`postgresql.image.repository`|PostgreSQL Docker image repository|`bitnami/postgresql`|
+|`postgresql.image.tag`|PostgreSQL image tag|`"16"`|
+|`postgresql.auth.username`|PostgreSQL username|`kriten`|
+|`postgresql.auth.password`|PostgreSQL password|`kriten`|
+|`postgresql.auth.database`|PostgreSQL database name|`kriten`|
+|`postgresql.persistence.enabled`|PostgreSQL database persistnce storage enabled|`true`|
+|`ingress.enabled`|Ingress configuration enabled|`false`|
+|`ingress.className`|Ingress class name|`"nginx"`|
+|`ingress.hosts[0].host`|Ingress hosts|`"kriten.example.com"`|
+|`ingress.hosts[0].paths[0].path`|Ingress path|`"/"`|
+|`ingress.hosts[0].paths[0].pathType`|Ingress pathType|`"Prefix"`|
+|`frontend.enabled`|Kriten Frontend (UI) enabled|`true`|
+|`frontend.backendAddress`|Kriten backend address|`"kriten.example.com"`|
+|`frontend.image.repository`|Kriten Frontend repo|`"kubecodeio/kriten-ui"`|
+|`frontend.image.tag`|Kriten Frontend image tag|`"latest"`|
+|`frontend.image.pullPolicy`|Pull policy for Kriten Frontend Docker image|`"Always"`|
+|`frontend.ingress.enabled`|Ingress configuration enabled|`false`|
+|`frontend.ingress.className`|Ingress class name|`"nginx"`|
+|`frontend.ingress.hosts[0].host`|Ingress hosts|`"kriten-ui.example.com"`|
+|`frontend.ingress.hosts[0].paths[0].path`|Ingress path|`"/"`|
+|`frontend.ingress.hosts[0].paths[0].pathType`|Ingress pathType|`"Prefix"`|

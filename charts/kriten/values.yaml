@@ -18,6 +18,7 @@ name: "kriten"
 jobsTTL: 3600
 jobsWorkerCount: 1
 jobsPollInterval: 5
+jobsClaimLease: 30
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -95,6 +96,13 @@ mcp:
   stdoutLimit: 65536
   maxWaitSeconds: 30
   pollIntervalMs: 2000
+
+grpc:
+  enabled: true
+  port: 9090
+  reflection: true
+  watchInterval: 5
+  watchMaxDuration: 3600
 
 frontend:
   enabled: true

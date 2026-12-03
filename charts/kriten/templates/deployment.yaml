@@ -30,6 +30,13 @@ spec:
         imagePullPolicy: {{ .Values.image.pullPolicy }}
         ports:
           - containerPort: 8080
+            name: http
+            protocol: TCP
+          {{- if .Values.grpc.enabled }}
+          - containerPort: "{{ .Values.grpc.port }}"
+            name: grpc
+            protocol: TCP
+          {{- end }}
         env:
           - name: "ENV"
             value: "production"
