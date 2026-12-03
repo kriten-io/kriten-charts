@@ -33,7 +33,7 @@ spec:
             name: http
             protocol: TCP
           {{- if .Values.grpc.enabled }}
-          - containerPort: "{{ .Values.grpc.port }}"
+          - containerPort: {{ .Values.grpc.port }}
             name: grpc
             protocol: TCP
           {{- end }}

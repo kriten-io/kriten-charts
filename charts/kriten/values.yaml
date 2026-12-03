@@ -11,7 +11,7 @@ image:
   repository: kubecodeio/kriten
   pullPolicy: Always
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "latest"
+  tag: "1.2.0"
 
 # imagePullSecrets: ["name": "dockerhub"]
 name: "kriten"
@@ -98,9 +98,9 @@ mcp:
   pollIntervalMs: 2000
 
 grpc:
-  enabled: true
+  enabled: false
   port: 9090
-  reflection: true
+  reflection: false
   watchInterval: 5
   watchMaxDuration: 3600
 
@@ -111,7 +111,7 @@ frontend:
   backendAddress: kriten.example.com
   image:
     repository: kubecodeio/kriten-ui
-    tag: "latest"
+    tag: "1.2.0"
     pullPolicy: Always
   service:
     type: ClusterIP
